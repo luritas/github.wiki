@@ -1,2 +1,2 @@
-[Home](Git branching model(번역))
+[Home](https://github.com/luritas/github/wiki)
 [Git branching model]()
