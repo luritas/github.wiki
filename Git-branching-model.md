@@ -76,4 +76,36 @@ $ git push origin develop
 ![그림3](http://nvie.com/img/merge-without-ff@2x.png)
 
 후자(latter case)의 경우 기능 개발에 관련된 변경내역을 파악하기가 불가능하다. 로그 메시지를 읽어야한다. 후자의 경우 `--no-ff`를 쓸때를 비교하여 신규 기능을 reverting 할때 매우 골치아프다. 
-물론, empty commits 객체를 얻지만 이것보다 얻는 것이 더 크다
+물론, empty commits 객체를 얻지만 이것보다 얻는 것이 더 크다.
+
+
+Release branches
+
+**May branch off from:**
+develop
+**Must merge back into:**
+develop and master
+**Branch naming convention:**
+release-*
+
+
+Release branches support preparation of a new production release. 
+They allow for last-minute dotting of i’s and crossing t’s.
+Furthermore, they allow for minor bug fixes and preparing meta-data for a release (version number, build dates, etc.).
+dotting of i’s and crossing t’s(자세히 설명하다)
+
+Release branches는 새로운 기능을 포함하여 배포 가능한 상태를 유지한다.
+지난 과거를 자세히 설명해준다.
+게다가, 사소한 버그나 meta-data를 배포를 가능하게 한다.
+ 
+By doing all of this work on a release branch, the develop branch is cleared to receive features for the next big release.
+
+이 것들은 release branch에서 진행하며, develop branch는 다음 배포를 위해 정리된다.
+
+새로운 배포버전의 요구사항을 만족했을 경우에 develop branch에서 release branch로 가지를 치고 나간다.
+이경우 develop branch에는 모든 기능들이 merge 되어 있다.
+후에 배포될 기능들은 아직 merge가 안되 있을 것이다. 그 것들은 나중을 위해서 대기중이다.
+
+
+It is exactly at the start of a release branch that the upcoming release gets assigned a version number—not any earlier.
+
