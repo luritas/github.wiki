@@ -1,3 +1,7 @@
+### TO DO
+- 경어체로 쓰기
+- 번역본 고도화하기
+
 ### 성공적인 git 브랜치 모델 전략
 
 일년전, 나는 회사와 개인적으로 경험했던 프로젝트를 소개하는 개발 모델에 대해 성공적으로 발표를 했었다.
@@ -127,8 +131,28 @@ $ git commit -a -m "Bumped version number to 1.2"
 ```
 
 새로운 branch로 바꾸고난 후, versioning을 한다.
-Here, bump-version.sh is a fictional shell script that changes some files in the working copy to reflect the new version. (This can of course be a manual change—the point being that some files change.) Then, the bumped version number is committed.
 
-가상의 bump-version.sh가 있다고 생각하자. 
+가상의 새로운 버전을 반영하기 위해 파일을 변경하는 쉘 스크립트인 bump-version.sh가 있다고 생각하자. 
+그리고 새로운 버전이 생성되었다고 하자.
+This new branch may exist there for a while, until the release may be rolled out definitely. 
+배포가 출시될때까지 이 새로운 branch가 잠시 존재했다.
+
+이 기간동안, 버그를 수정하는 것이 이 브랜치에서 이루어진다.(develop branch 보다는)
+기능이 많을 경우는 엄격하게 금지한다. 그것들은 develop branch로 merge 되며 다음 배포까지 기다린다.
+
+
+**Finishing a release branch(배포 브랜치 마무리하기)**
+release branch가 배포 가능한 상태가 되면 추가로 착업해야할 것들이 있다. 첫째로, release branch를 master branch로 merge 한다.(master branch가 새로운 배포버전으로 기록된다) 그 다음, 과거내역을 쉽게 참고 할수 있게 master의 commit 객체에 태그를 달아준다. 마지막으로, 수정사항이 배포버전에 반영되도록 release branch에서 develop branch로 merge 한다. 
+
+```
+The first two steps in Git:
+
+$ git checkout master
+Switched to branch 'master'
+$ git merge --no-ff release-1.2
+Merge made by recursive.
+(Summary of changes)
+$ git tag -a 1.2
+```
 
 
