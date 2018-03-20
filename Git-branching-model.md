@@ -3,6 +3,6 @@
 일년전, 나는 회사와 개인적으로 경험했던 프로젝트를 소개하는 개발 모델에 대해 성공적으로 발표를 했었다.
 하지만 이 것에 대한 중요함을 잘 모르고 있었다. 나는 브랜치나 배포 전략에 대해 말하고 싶지 않았다.
 
-![](http://nvie.com/img/git-model@2x.png){: width="200" height="200"}
+<img src="http://nvie.com/img/git-model@2x.png" width=50%/>
 
 
