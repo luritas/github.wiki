@@ -125,3 +125,10 @@ $ git commit -a -m "Bumped version number to 1.2"
 [release-1.2 74d9424] Bumped version number to 1.2
 1 files changed, 1 insertions(+), 1 deletions(-)
 ```
+
+새로운 branch로 바꾸고난 후, versioning을 한다.
+Here, bump-version.sh is a fictional shell script that changes some files in the working copy to reflect the new version. (This can of course be a manual change—the point being that some files change.) Then, the bumped version number is committed.
+
+가상의 bump-version.sh가 있다고 생각하자. 
+
+
