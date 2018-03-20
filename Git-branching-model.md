@@ -107,5 +107,13 @@ By doing all of this work on a release branch, the develop branch is cleared to 
 후에 배포될 기능들은 아직 merge가 안되 있을 것이다. 그 것들은 나중을 위해서 대기중이다.
 
 
-It is exactly at the start of a release branch that the upcoming release gets assigned a version number—not any earlier.
+곧 다가올 배포에 version number을 정하는 것은 release branch의 확실한 시작이다 - 더 이전은 안됨.
+그 기간동안, develop branch는 다음 배포를 준비하고 있지만 아직 0.3이 될지 1.0이 될지 release branch가 시작되기 전까지 명확하지 않다.
+version number의 정의는 프로젝트의 rules이나 version number 규칙에 따라서 결정한다.
+
+**Creating a release branch(배포 브런치 생성)**
+Release branches는 develop branch에서 생성한다. 예를들면, 1.1.5는 현재 배포버전이며 큰 배포계획을 가지고 있다고 가정해보자. develop branch는 다음 배포를 위해 준비중이며 버전은 1.2가 될것이다.(1.1.6 또는 2.0 보다)
+그래서 우리는 개발을 마무리하고 release branch에게 version number을 정한다.
+
+
 
