@@ -44,6 +44,6 @@ Feature branches
 - develop
 **Branch naming convention:**
 - anything except master, develop, release-*, or hotfix-*
-![그림2](http://nvie.com/img/fb@2x.png) 
+<img src="http://nvie.com/img/fb@2x.png" width=20%/>
 
 Feature branches 는 develop를 모태로 가지를 치고 develop로 merge를 해야한다. naming convention은 `master, develop, release-*, or hotfix-*`를 제외한 어떤것을 써도 된다.
