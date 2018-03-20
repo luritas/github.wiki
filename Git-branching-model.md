@@ -194,3 +194,5 @@ Hotfix branches
 - hotfix-*
 
 <img src="http://nvie.com/img/hotfix-branches@2x.png" width="50%" />
+
+새로운 배포버전을 준비하는 의미에서 Hotfix branches는 release branches와 비슷하다. 그 것은 운영 환경버전에서의 허용되지 않는 상태를 즉각적으로 대처하기 위해 시작한다. 운영 버전에서 치명적인 버그가 즉각 해결되어야할때, hotfix branch가 운영버전의 master branch에 해당하는 태그에서 가지를 친다.
