@@ -7,7 +7,7 @@
 
 
 
-### 분산화 
+### Decentralized but centralized 
 브랜치 모델이 잘된 저장소 세팅은 중앙집권화된 "truth" 저장소가 있다. 이 저장소가 "central one"이다. 우리는 이것을 "origin"이라고 부르고 이 이름은 git 유저에게 매우 친숙한 이름이다. 
 
 
@@ -33,5 +33,16 @@ master와 develop 브랜치 이외에 기능, 배포, 긴급수정사항을 개�
 We will walk through them in a minute.
 1분 튜토리얼! (walk through 설명 해줄게)
 
+By no means are these branches “special” from a technical perspective.
+이 브랜치들은 기술적인면에서 봤을때 어렵지 않다. 다만 어떻게 사용할지에 따라서 그 형태를 결정한다.
 
- 
+Feature branches 
+
+
+**May branch off from:**
+- develop
+**Must merge back into:**
+- develop
+**Branch naming convention:**
+- anything except master, develop, release-*, or hotfix-*
+![그림2](http://nvie.com/img/fb@2x.png) 
