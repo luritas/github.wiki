@@ -116,4 +116,12 @@ Release branches는 develop branch에서 생성한다. 예를들면, 1.1.5는 �
 그래서 우리는 개발을 마무리하고 release branch에게 version number을 정한다.
 
 
-
+```
+$ git checkout -b release-1.2 develop
+Switched to a new branch "release-1.2"
+$ ./bump-version.sh 1.2
+Files modified successfully, version bumped to 1.2.
+$ git commit -a -m "Bumped version number to 1.2"
+[release-1.2 74d9424] Bumped version number to 1.2
+1 files changed, 1 insertions(+), 1 deletions(-)
+```
