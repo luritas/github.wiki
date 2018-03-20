@@ -47,3 +47,32 @@ Feature branches
 <img src="http://nvie.com/img/fb@2x.png" width=20%/>
 
 Feature branches 는 develop를 모태로 가지를 치고 develop로 merge를 해야한다. naming convention은 `master, develop, release-*, or hotfix-*`를 제외한 어떤것을 써도 된다.
+
+이 브랜치는 가깝거나 먼 미래에 배포할때 필요한 기능을 개발할때 사용한다. 기능 개발을 시작할때, target release가 되는 시점은 알수 없다. 개발이 완료되기 전까지는 계속 살아 있고 develop로 merge(배포시 새로운 기능을 도입하기로 결정했을때) 되거나 discard(개발의도와 다르게 개발된경우) 된다.
+
+Feature branches는 developer 저장소에만 존재하고 origin에는 존재하지 않는다.
+
+**Creating feature branch(브랜치 생성)**
+새로운 기능을 개발하기 시작할때 "develop"에서 분리해 가지를 친다.
+```
+$ git checkout -b myfeature develop
+Switched to a new branch "myfeature"
+```
+
+**Incorporating a finished feature on develop(개발 마무리되면 통합하기)**
+
+```
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff myfeature
+Updating ea1b82a..05e9557
+(Summary of changes)
+$ git branch -d myfeature
+Deleted branch myfeature (was 05e9557).
+$ git push origin develop
+```
+
+`--no-ff` 옵션은 merge를 할때 새로운 commit을 생성한다. 이것은 feature branch와 commit 내역을 보존하기 위해서이다.
+![그림3](http://nvie.com/img/merge-without-ff@2x.png)
+
+후자(latter case)의 경우 기능 개발에 관련된 변경내역을 파악하기가 불가능하다. 로그 메시지를 읽어야한다. 후자의 경우 `--no-ff`를 쓸때를 비교하여 신규 기능을 reverting 할때 매우 골치아프다. 
