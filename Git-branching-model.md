@@ -156,3 +156,39 @@ $ git tag -a 1.2
 ```
 
 
+배포를 완료했고 참조할수 있는 태그를 달았다.
+
+Edit: You might as well want to use the -s or -u <key> flags to sign your tag cryptographically.
+수정: 태그에 암호화하기 위해 -s 또는 -u <key> 옵션을 사용할수 있다.
+
+
+
+release branch가 변화된 것을 유지하기 위해 develop branch로 merge를 한다.
+```
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff release-1.2
+Merge made by recursive.
+(Summary of changes)
+```
+
+
+This step may well lead to a merge conflict (probably even, since we have changed the version number). If so, fix 
+it and commit.
+
+이 단계는 conflict를 유발할수 있다.(아마도 version number를 변경했기 때문에). 그렇다면 conflict를 해결하고 commit을 해라.
+release branch를 삭제하면 작업이 마무리 된다. 더이상 할게 없다.
+```
+$ git branch -d release-1.2
+Deleted branch release-1.2 (was ff452fe).
+```
+
+
+Hotfix branches
+
+**May branch off from:**
+- master
+**Must merge back into:**
+- develop and master
+**Branch naming convention:**
+- hotfix-*
