@@ -76,3 +76,4 @@ $ git push origin develop
 ![그림3](http://nvie.com/img/merge-without-ff@2x.png)
 
 후자(latter case)의 경우 기능 개발에 관련된 변경내역을 파악하기가 불가능하다. 로그 메시지를 읽어야한다. 후자의 경우 `--no-ff`를 쓸때를 비교하여 신규 기능을 reverting 할때 매우 골치아프다. 
+물론, empty commits 객체를 얻지만 이것보다 얻는 것이 더 크다
