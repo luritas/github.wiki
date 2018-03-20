@@ -192,3 +192,5 @@ Hotfix branches
 - develop and master
 **Branch naming convention:**
 - hotfix-*
+
+<img src="http://nvie.com/img/hotfix-branches@2x.png" width="50%" />
