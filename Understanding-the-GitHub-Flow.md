@@ -56,3 +56,21 @@ commit에 대한 가벼운 대화나 피드백을 통해 push를 할수 있ㅅ�
 Pull Request comment는 마크다운으로 쓰여질수 있으며 이미지나 이모지 포맷팅 등을 할수 있다.
 
 
+### Deploy
+With GitHub, you can deploy from a branch for final testing in production before merging to master.
+GitHub는 master로 merge를 하기전 운영환경에서의 최종테스트로부터 배포가 가능하다.
+
+Once your pull request has been reviewed and the branch passes your tests, you can deploy your changes to verify them in production. If your branch causes issues, you can roll it back by deploying the existing master into production.
+Pull Request에 리뷰가 쓰여지고 test를 통과하면 운영환경에서 수정사항을 배포할수 있다.
+만약 이슈가 발생하면 기존의 master branch를 이용해 롤백을 할수 있다.
+
+# Merge
+수정사항이 검증이되면, master branch에 merge를 할 차례이다.
+merge가 되면 Pull Request는 과거내역을 코드에 기록한다. 그것들은 검색이 가능하므로 그 당시 결정했던 내용들을 누구에게나 알수 있게 해준다.
+
+- Tip
+By incorporating certain keywords into the text of your Pull Request, you can associate issues with code. When your Pull Request is merged, the related issues are also closed. For example, entering the phrase Closes #32 would close issue number 32 in the repository. For more information, check out our help article.
+
+특정 keyword를 Pull Request에 포함시킴으로써 코드 안에 이슈를 연관지을수 있다. Pull Request가 merge 될때, 관련된 issue는 자동으로 closed된다. 예를 들면 Closes #32는 해당 저장소의 32번 issue이다.
+더 많은 정보는 다음 [내용](https://help.github.com/articles/closing-issues-via-commit-messages)을 참고해라.
+
