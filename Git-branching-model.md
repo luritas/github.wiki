@@ -3,6 +3,7 @@
 - 번역본 고도화하기
 
 ### 성공적인 git 브랜치 모델 전략
+[링크](http://nvie.com/posts/a-successful-git-branching-model/)
 
 일년전, 나는 회사와 개인적으로 경험했던 프로젝트를 소개하는 개발 모델에 대해 성공적으로 발표를 했었다.
 하지만 이 것에 대한 중요함을 잘 모르고 있었다. 나는 브랜치나 배포 전략에 대해 말하고 싶지 않았다.
@@ -196,3 +197,74 @@ Hotfix branches
 <img src="http://nvie.com/img/hotfix-branches@2x.png" width="50%" />
 
 새로운 배포버전을 준비하는 의미에서 Hotfix branches는 release branches와 비슷하다. 그 것은 운영 환경버전에서의 허용되지 않는 상태를 즉각적으로 대처하기 위해 시작한다. 운영 버전에서 치명적인 버그가 즉각 해결되어야할때, hotfix branch가 운영버전의 master branch에 해당하는 태그에서 가지를 친다.
+
+develop branch는 hotfix branch에서 긴급수정을 할때 기존 일을 계속 할수있도록 하는 것이다.
+
+
+**Creating the hotfix branch(hotfix branch 생성하기)**
+hotfix branch는 master branch로 부터 생성한다. 예를들면 1.2버전이 운영중일때 서버 오류가 난다고 가정해보자. develop branch는 아직 배포할수 있는 상태가 아니다. 그때 hotfix branch를 생성하고 버그를 고치면된다.
+
+```
+$ git checkout -b hotfix-1.2.1 master
+Switched to a new branch "hotfix-1.2.1"
+$ ./bump-version.sh 1.2.1
+Files modified successfully, version bumped to 1.2.1.
+$ git commit -a -m "Bumped version number to 1.2.1"
+[hotfix-1.2.1 41e61bb] Bumped version number to 1.2.1
+1 files changed, 1 insertions(+), 1 deletions(-)
+```
+
+merger하고 난후 branch를 닫을떼 버전업을 해야한다는 것을 잊지 말아라.
+버그를 수정하고 commit을 할때 한개이상의 commit이 있을것이다.
+
+```
+$ git commit -m "Fixed severe production problem"
+[hotfix-1.2.1 abbe5d6] Fixed severe production problem
+5 files changed, 32 insertions(+), 17 deletions(-)
+```
+
+
+### Finishing a hotfix branch
+master branch로 버그를 수정한 branch를 merge 할때 다음배포 버전에 수정사항을 반영하기 위해 develop branch 또한 merge 해줘야한다. 이것은 release branch를 마무리하는 작업과 비슷하다.
+
+```
+$ git checkout master
+Switched to branch 'master'
+$ git merge --no-ff hotfix-1.2.1
+Merge made by recursive.
+(Summary of changes)
+$ git tag -a 1.2.1
+```
+
+
+develop branch도 merge 해준다
+```
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff hotfix-1.2.1
+Merge made by recursive.
+(Summary of changes)```
+
+
+
+한 가지 예외사항이 있다. release branch가 있을때는 hotfix가 develop 대신 release branch로 merge가 필요하다.
+ Back-merging the bugfix into the release branch will eventually result in the bugfix being merged into develop too, when the release branch is finished. (If work in develop immediately requires this bugfix and cannot wait for the release branch to be finished, you may safely merge the bugfix into develop now already as well.)
+
+release branch가 마무리 되었을때, bugfix를 felease branch로 merge 하는 것은 develop에도 반영한다는 의미이다. (bugfix와 release branch가 끝나기를 기다릴수 없는 업무일 경우 bugfix를 develop에게 안전하게 merge 할수 있다)
+
+
+마지막으로 branch를 지워준다.
+```
+$ git branch -d hotfix-1.2.1
+Deleted branch hotfix-1.2.1 (was abbe5d6).
+```
+
+### Summary
+While there is nothing really shocking new to this branching model, the “big picture” figure that this post began with has turned out to be tremendously useful in our projects. 
+
+이 branch model에 대해서 놀라울건 없지만 이 post의 가장 큰 의미는 우리의 프로젝트에서 하고 있다는 것이다.
+
+
+
+
+
