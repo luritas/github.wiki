@@ -64,7 +64,7 @@ Once your pull request has been reviewed and the branch passes your tests, you c
 Pull Request에 리뷰가 쓰여지고 test를 통과하면 운영환경에서 수정사항을 배포할수 있다.
 만약 이슈가 발생하면 기존의 master branch를 이용해 롤백을 할수 있다.
 
-# Merge
+### Merge
 수정사항이 검증이되면, master branch에 merge를 할 차례이다.
 merge가 되면 Pull Request는 과거내역을 코드에 기록한다. 그것들은 검색이 가능하므로 그 당시 결정했던 내용들을 누구에게나 알수 있게 해준다.
 
