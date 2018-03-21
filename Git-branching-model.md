@@ -3,7 +3,7 @@
 - 번역본 고도화하기
 
 ### 성공적인 git 브랜치 모델 전략
-[링크](http://nvie.com/posts/a-successful-git-branching-model/)
+[링크](http://nvie.com/posts/a-successful-git-branching-model/) 바로가기
 
 일년전, 나는 회사와 개인적으로 경험했던 프로젝트를 소개하는 개발 모델에 대해 성공적으로 발표를 했었다.
 하지만 이 것에 대한 중요함을 잘 모르고 있었다. 나는 브랜치나 배포 전략에 대해 말하고 싶지 않았다.
