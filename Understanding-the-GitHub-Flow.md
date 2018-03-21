@@ -1,5 +1,3 @@
-# Understanding the GitHub Flow
-
 - 5 minute read  
 - [Download PDF version](https://guides.github.com/pdfs/githubflow-online.pdf)
 
@@ -35,5 +33,26 @@ commit은 다른 사람들과 내가 무엇을 했고 왜 했는지 이해할수
 commit 메시지는 매우 중요하다. 특히 git은 변경사항을 추적하고 서버로 push를 한 것으로 기록되기 때문이다.
 깔끔한 commit 메시지를 사용함으로써, 다른 사람들이 피드백을 주거나 following을 쉽게 해준다.
 
+
+### Open a Pull Request
+Pull Requests는 commit에 대해 처음 확인을 받는 것이다. Pull Request가 받아들여진다면, commit들은 Git repository와 통합이 되어야 하기때문에 누구든지 무엇이 변경되어 merge가 되는지 명확히 인지할수 있어야한다.
+
+개발 프로세스상에서 언제든지  pull request를 오픈할수 있다: 사소하거나 어떠한 것들을 공유할때, 도움이나 충고가 필요할때, 비류가 필요할때.
+Pull Request 메시지에 GitHub의 @mention 시스템을 사용하면 @mention을 당한 개발자나 팀은 피드백을 주어야한다.
+
+- Tip
+
+Pull Request는 수정사항을 관리하거나 저장소를 공유할때 오픈소스 프로젝트에서 매우 유용하다. 만약 Fork나 Pull Model을 사용한다면, Pull Request는 변화에 있어 고려해야하는 점을 프로젝트 개발자에게 알림을 준다.
+만약 공유된 저장소 모델을 사용한다면, Pull Request는 master branch로 merge되기 전에 코드리뷰를 하게 도와주거나 제안된 수정사항에 대한 대화를 할수 있게 도와준다.
+
+
+
+### Discuss and review your code
+Pull Request가 생성되면, 개발자나 팀이 궁금한점이나 comment가 있는 수정사항에 대해 리뷰를 한다. code style이 맞지 않는다거나 uinit test가 빠졌다거나 고쳐야할 사항이 없는 상태일 것이다. Pull Request는 이러한 형태의 대화를 장려하도록 설계했다.
+
+commit에 대한 가벼운 대화나 피드백을 통해 push를 할수 있ㅅ다. 만약 누군가가 내가 깜빡하고 빠드린 부분에 대해 언급하거나 코드에 버그가 있을때 그것을 수정하고 push 할수 있다. GitHub는 새로운 commit과 피드백을 잘 보여준다.
+
+- Tip
+Pull Request comment는 마크다운으로 쓰여질수 있으며 이미지나 이모지 포맷팅 등을 할수 있다.
 
 
