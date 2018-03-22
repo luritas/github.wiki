@@ -1,4 +1,4 @@
-- [original link](https://guides.github.com/introduction/flow/)
+
 - 5 minute read
 - [Download PDF version](https://guides.github.com/pdfs/githubflow-online.pdf)
 
