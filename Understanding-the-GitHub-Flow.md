@@ -49,17 +49,15 @@ Pull Request는 수정사항을 관리하거나 저장소를 공유할때 오픈
 ### Discuss and review your code
 Pull Request가 생성되면, 개발자나 팀이 궁금한점이나 comment가 있는 수정사항에 대해 리뷰를 한다. code style이 맞지 않는다거나 uinit test가 빠졌다거나 고쳐야할 사항이 없는 상태일 것이다. Pull Request는 이러한 형태의 대화를 장려하도록 설계했다.
 
-commit에 대한 가벼운 대화나 피드백을 통해 push를 할수 있ㅅ다. 만약 누군가가 내가 깜빡하고 빠드린 부분에 대해 언급하거나 코드에 버그가 있을때 그것을 수정하고 push 할수 있다. GitHub는 새로운 commit과 피드백을 잘 보여준다.
+commit에 대한 가벼운 대화나 피드백을 통해 push를 할수 있다. 만약 누군가가 내가 깜빡하고 빠드린 부분에 대해 언급하거나 코드에 버그가 있을때 그것을 수정하고 push 할수 있다. GitHub는 새로운 commit과 피드백을 잘 보여준다.
 
 - Tip  
 Pull Request comment는 마크다운으로 쓰여질수 있으며 이미지나 이모지 포맷팅 등을 할수 있다.
 
 
 ### Deploy
-With GitHub, you can deploy from a branch for final testing in production before merging to master.
 GitHub는 master로 merge를 하기전 운영환경에서의 최종테스트로부터 배포가 가능하다.
 
-Once your pull request has been reviewed and the branch passes your tests, you can deploy your changes to verify them in production. If your branch causes issues, you can roll it back by deploying the existing master into production.
 Pull Request에 리뷰가 쓰여지고 test를 통과하면 운영환경에서 수정사항을 배포할수 있다.
 만약 이슈가 발생하면 기존의 master branch를 이용해 롤백을 할수 있다.
 
