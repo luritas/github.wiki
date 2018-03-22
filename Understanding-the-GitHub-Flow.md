@@ -1,6 +1,6 @@
-
 - 5 minute read
 - [Download PDF version](https://guides.github.com/pdfs/githubflow-online.pdf)
+- [original link](https://guides.github.com/introduction/flow/)
 
 GitHub Flow는 가볍고 branch를 기반으로 정기적으로 배포를 해야하는 팀과 프로젝트 위주의 workflow다. 이 글은 GitHub Flow를 어떻게 사용하고 왜 사용해야하는지에 대해 설명한다.
 
